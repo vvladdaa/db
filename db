@@ -1,0 +1,258 @@
+USE CinemaDB;
+DROP TABLE IF EXISTS Tickets;
+DROP TABLE IF EXISTS Clients;
+DROP TABLE IF EXISTS Movies;
+GO
+
+CREATE TABLE Movies (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Title NVARCHAR(200) NOT NULL,
+    Genre NVARCHAR(50),
+    Duration INT
+);
+
+CREATE TABLE Clients (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    FullName NVARCHAR(100) NOT NULL,
+    BirthYear INT
+);
+
+CREATE TABLE Tickets (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    MovieId INT FOREIGN KEY REFERENCES Movies(Id),
+    ClientId INT FOREIGN KEY REFERENCES Clients(Id),
+    Price DECIMAL(10,2),
+    Date DATE
+);
+
+INSERT INTO Movies (Title, Genre, Duration) VALUES
+('Interstellar', 'Sci-Fi', 169),
+('The Dark Knight', 'Action', 152),
+('Forrest Gump', 'Drama', 142),
+('The Avengers', 'Action', 143),
+('Inception', 'Sci-Fi', 148),
+('Titanic', 'Drama', 195),
+('The Matrix', 'Sci-Fi', 136),
+('Joker', 'Drama', 122),
+('Dune', 'Sci-Fi', 155),
+('Escape Crisis', 'Comedy', 95);
+
+INSERT INTO Clients (FullName, BirthYear) VALUES
+('Susana Rubica', 1997),
+('Issi Emerson', 1989),
+('Dal Balmforth', 1998),
+('Meade Loraine', 1994),
+('Leanna Shawcroft', 1990),
+('Josee Attril', 2006),
+('Tadeo Weetch', 1989),
+('Bertram Christofe', 1990),
+('Danna Currer', 1991),
+('Rosabel McGurk', 2002),
+('Mia Adamsen', 1993),
+('Kingston Alennikov', 1983),
+('Cherey Treace', 1995),
+('Martainn Harcus', 1985),
+('Rosalia Tadd', 1990),
+('Rockey Staves', 2010),
+('Gale Hyndes', 1988),
+('Melina Bartoshevich', 2000),
+('Gerard Fick', 1990),
+('Cello Biasioni', 2009),
+('Ardisj Gravener', 1997),
+('Thane McMichell', 1999),
+('Abbie McGilben', 2004),
+('Cecilla Walster', 1994),
+('Carol Ferretti', 2004),
+('Merle de Quesne', 1995),
+('Nikki Elmore', 1993),
+('Heriberto Sheraton', 1991),
+('Kimberlyn Hince', 1998),
+('Amelita Ferrarone', 1991),
+('Ronnie Legrave', 2009),
+('Joline Lonsbrough', 1999),
+('Fraser Cargenven', 1999),
+('Dietrich Danilov', 2004),
+('Greggory Philipet', 1993),
+('Marcia McGinlay', 2004),
+('Alexi Lamble', 1985),
+('Coreen Fortesquieu', 2006),
+('Theo Karlsen', 2005),
+('Mose MQuharg', 2008),
+('Lulu Kits', 2000),
+('Zita Handrik', 1992),
+('Darrelle Hambribe', 1987),
+('Lela Morando', 1991),
+('Aurelia Dibdale', 2004),
+('Laurena Stiegers', 2000),
+('Darwin Insall', 2010),
+('Cymbre MacDougal', 2000),
+('Cody Burdfield', 2008),
+('Isabelita McNair', 2007);
+
+INSERT INTO Tickets (MovieId, ClientId, Price, Date) VALUES
+(1, 1, 150, '2024-01-15'),
+(2, 1, 180, '2024-01-20'),
+(4, 1, 180, '2024-03-20'),
+
+(1, 2, 150, '2024-01-15'),
+(3, 2, 120, '2024-02-10'),
+(8, 2, 130, '2024-04-01'),
+
+(4, 3, 180, '2024-02-15'),
+(2, 3, 180, '2024-02-20'),
+(9, 3, 200, '2024-04-05'),
+
+(5, 4, 160, '2024-03-05'),
+(6, 4, 140, '2024-03-10'),
+
+(7, 5, 170, '2024-03-15'),
+(3, 5, 120, '2024-04-10'),
+
+(1, 6, 150, '2024-01-18'),
+
+(2, 7, 180, '2024-01-22'),
+(5, 7, 160, '2024-02-14'),
+
+(3, 8, 120, '2024-02-05'),
+
+(4, 9, 180, '2024-02-18'),
+(6, 9, 140, '2024-03-12'),
+
+(7, 10, 170, '2024-03-20'),
+
+(8, 11, 130, '2024-04-03'),
+(9, 11, 200, '2024-04-08'),
+(1, 11, 150, '2024-04-15'),
+
+(2, 12, 180, '2024-01-25'),
+
+(3, 13, 120, '2024-02-12'),
+(5, 13, 160, '2024-03-08'),
+
+(4, 14, 180, '2024-02-20'),
+
+(6, 15, 140, '2024-03-15'),
+(7, 15, 170, '2024-03-22'),
+
+(8, 16, 130, '2024-04-05'),
+
+(9, 17, 200, '2024-04-10'),
+(1, 17, 150, '2024-04-18'),
+
+(2, 18, 180, '2024-01-28'),
+
+(3, 19, 120, '2024-02-15'),
+
+(4, 20, 180, '2024-02-22'),
+(5, 20, 160, '2024-03-10'),
+
+(6, 21, 140, '2024-03-18'),
+
+(7, 22, 170, '2024-03-25'),
+(8, 22, 130, '2024-04-08'),
+
+(9, 23, 200, '2024-04-12'),
+
+(1, 24, 150, '2024-01-20'),
+(2, 24, 180, '2024-02-25'),
+
+(3, 25, 120, '2024-02-18'),
+
+(4, 26, 180, '2024-02-25'),
+
+(5, 27, 160, '2024-03-12'),
+(6, 27, 140, '2024-03-20'),
+
+(7, 28, 170, '2024-03-28'),
+
+(8, 29, 130, '2024-04-10'),
+
+(9, 30, 200, '2024-04-15'),
+(1, 30, 150, '2024-04-20'),
+
+(2, 31, 180, '2024-02-01'),
+
+(3, 32, 120, '2024-02-20'),
+(4, 32, 180, '2024-03-01'),
+
+(5, 33, 160, '2024-03-15'),
+
+(6, 34, 140, '2024-03-22'),
+
+(7, 35, 170, '2024-04-01'),
+(8, 35, 130, '2024-04-12'),
+
+(9, 36, 200, '2024-04-18'),
+
+(1, 37, 150, '2024-01-22'),
+
+(2, 38, 180, '2024-02-03'),
+(3, 38, 120, '2024-02-22'),
+
+(4, 39, 180, '2024-03-02'),
+
+(5, 40, 160, '2024-03-18'),
+
+(6, 41, 140, '2024-03-25'),
+(7, 41, 170, '2024-04-02'),
+
+(8, 42, 130, '2024-04-15'),
+
+(9, 43, 200, '2024-04-20'),
+(1, 43, 150, '2024-04-22'),
+
+(2, 44, 180, '2024-02-05'),
+
+(3, 45, 120, '2024-02-25'),
+
+(4, 46, 180, '2024-03-05'),
+(5, 46, 160, '2024-03-20'),
+
+(6, 47, 140, '2024-03-28'),
+
+(7, 48, 170, '2024-04-05'),
+
+(8, 49, 130, '2024-04-18'),
+(9, 49, 200, '2024-04-22'),
+
+(1, 50, 150, '2024-04-25');
+
+SELECT Title, Genre FROM Movies;
+
+SELECT * FROM Movies WHERE Duration > 120;
+
+SELECT DISTINCT c.FullName
+FROM Clients c
+JOIN Tickets t ON c.Id = t.ClientId
+JOIN Movies m ON t.MovieId = m.Id
+WHERE m.Title = 'Interstellar';
+
+SELECT m.Title
+FROM Movies m
+LEFT JOIN Tickets t ON m.Id = t.MovieId
+WHERE t.Id IS NULL;
+
+SELECT m.Title, COUNT(t.Id) AS TicketsSold
+FROM Movies m
+LEFT JOIN Tickets t ON m.Id = t.MovieId
+GROUP BY m.Title;
+
+SELECT m.Genre, AVG(t.Price) AS AveragePrice
+FROM Movies m
+JOIN Tickets t ON m.Id = t.MovieId
+GROUP BY m.Genre;
+
+SELECT c.FullName, COUNT(t.Id) AS TicketCount
+FROM Clients c
+JOIN Tickets t ON c.Id = t.ClientId
+GROUP BY c.FullName
+HAVING COUNT(t.Id) > 2;
+
+UPDATE Tickets
+SET Price = Price * 1.10
+WHERE MovieId IN (SELECT Id FROM Movies WHERE Genre = 'Action');
+
+DELETE FROM Tickets WHERE Price < 50;
+
+INSERT INTO Movies (Title, Genre, Duration) VALUES
+('New Comedy', 'Comedy', 105);
